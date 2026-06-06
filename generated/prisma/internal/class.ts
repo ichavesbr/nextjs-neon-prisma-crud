@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.8.0",
   "engineVersion": "3c6e192761c0362d496ed980de936e2f3cebcd3a",
   "activeProvider": "postgresql",
-  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Item {\n  id        String   @id @default(uuid())\n  name      String\n  createdAt DateTime @default(now())\n}\n",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Item {\n  id        String   @id @default(uuid())\n  name      String\n  createdAt DateTime @default(now())\n}\n\n// Sincroniza os model do schema.prisma com o banco de dados do Neon\n// npx prisma db push\n\n// Gera a pasta \"generated\" o client do banco de dados baseado no schema atual\n// npx prisma generate\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
