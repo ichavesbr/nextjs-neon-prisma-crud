@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js, Prisma, Neon - CRUD
 
-## Getting Started
+A CRUD application built with Next.js 16, Prisma for database management and Neon for scalable PostgreSQL storage.
 
-First, run the development server:
+## 🚀 Tech Stack
 
+This project is built using the following technologies:
+
+* **Framework:** [Next.js](https://nextjs.org/) (App Router)
+* **Language:** [TypeScript](https://www.typescriptlang.org/)
+* **ORM:** [Prisma](https://www.prisma.io/)
+* **Database:** [Neon](https://neon.tech/) (Serverless PostgreSQL)
+* **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+
+## 📋 Pre-requisites
+
+Before you begin, ensure you have the following installed:
+
+* [Node.js](https://nodejs.org/) (version 18 or higher)
+* [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
+* A [Neon](https://neon.tech/) account (for database hosting)
+
+
+## 🛠️ Getting Started
+
+1. **Clone the repository:**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+   git clone https://github.com/ichavesbr/nextjs-neon-prisma-crud.git
+   cd nextjs-neon-prisma-crud
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Install dependencies:**
+```bash
+   npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **ConfigureConfigure environment variables:**
+   Configure environment variables: Create a `.env` file in the root directory and add your database connection string:
+```env
+   DATABASE_URL="your_neon_connection_string"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. **Initialize the database:**
+```env
+  npx prisma db push
+```
 
-## Learn More
+5. **Start the development server:**
+```env
+   npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 📁 Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* /app: Next.js App Router files (pages, layouts, components).
+* /prisma: Database and client schema definitions.
+* /public: Static files.
