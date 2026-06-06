@@ -5,22 +5,27 @@ import { createItemAction } from "../actions"
 import { SubmitButton } from "./submit-button"
 
 export function ItemForm() {
-  const [state, formAction] = useActionState(createItemAction, { error: null, success: false })
+  const [state, formAction] = useActionState(createItemAction, {
+    error: null,
+    success: false,
+  })
+
   const formRef = useRef<HTMLFormElement>(null)
 
+  // Reseta o input de criar assim que o banco de dados salvar com sucesso
   useEffect(() => {
-    if (state?.success) {
+    if (state.success) {
       formRef.current?.reset()
     }
-  }, [state])
+  }, [state.success])
 
   return (
-    <form action={formAction} ref={formRef} className="flex flex-col gap-2 max-w-sm mb-6">
+    <form ref={formRef} action={formAction} className="flex flex-col gap-2 max-w-sm mb-6">
       <div className="flex gap-2">
         <input
           type="text"
           name="name"
-          placeholder="Nome do registro"
+          placeholder="Nome do novo registro"
           className="border p-2 rounded flex-1 text-black bg-white outline-none focus:ring-2 focus:ring-blue-500"
         />
         <SubmitButton />
